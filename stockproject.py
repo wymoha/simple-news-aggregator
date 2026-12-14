@@ -1,10 +1,18 @@
+import os
 import requests
 import time
+from dotenv import load_dotenv
+
+load_dotenv()  # reads the .env file next to this script
+API_KEY = os.getenv("API_KEY")
+if not API_KEY:
+    raise SystemExit("API_KEY is missing: add API_KEY=yourkey to .env")
+
 keywords = ["stocks", "crypto", "bitcoin", "NYSE", "NASDAQ", 
             "Federal Reserve", "inflation", "interest rates",
             "earnings", "IPO", "merger", "hedge fund"]
 parameters = {
-    "apikey":"da67e67ed766f4f00568798553059138",
+    "apikey": API_KEY,
     "category":"business",
     "lang":"en",
 
